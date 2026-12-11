@@ -14,7 +14,7 @@ export default async function NewAnnouncementPage() {
   return (
     <div className="max-w-xl">
       <h1 className="font-display text-2xl font-bold text-navy mb-1">New announcement</h1>
-      <p className="text-sm text-black/50 mb-6">Sends a real email to each recipient's sophiaway.org inbox, and keeps it unread in the portal until they open it.</p>
+      <p className="text-sm text-black/50 mb-6">Sends a real email to each recipient's email inbox, and keeps it unread in the portal until they open it.</p>
 
       <form action={sendAnnouncementForm} className="bg-white rounded-xl border border-black/10 p-5 space-y-4">
         <div>

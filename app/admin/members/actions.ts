@@ -28,9 +28,11 @@ export async function addMemberForm(formData: FormData) {
   const user = await getCurrentUser();
   if (!user?.isAdmin) throw new Error("Admin only");
   const name = formData.get("name") as string;
-  const email = formData.get("email") as string;
+  const email = (formData.get("email") as string)?.trim().toLowerCase();
   const role = (formData.get("role") as string) || "Member";
   if (!name || !email) return;
+  // Any email provider is fine (sophiaway.org, Gmail, etc.) — just needs to be a real address.
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error("Enter a valid email");
   const id = "m" + Date.now();
   await query("INSERT INTO members (id, name, email, role) VALUES ($1, $2, $3, $4)", [id, name, email, role]);
   await logActivity(user.id, "ti-user-plus", `<b>${user.name}</b> added ${name} (${role})`, "member");

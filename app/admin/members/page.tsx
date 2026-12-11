@@ -49,7 +49,7 @@ export default async function AdminMembersPage() {
       <h2 className="font-semibold text-sm text-black/60 mb-2">Add member</h2>
       <form action={addMemberForm} className="bg-white rounded-xl border border-black/10 p-4 flex flex-wrap gap-3 items-end">
         <input name="name" placeholder="Full name" required className="border border-black/10 rounded-lg px-3 py-2 text-sm" />
-        <input name="email" type="email" placeholder="name@sophiaway.org" required className="border border-black/10 rounded-lg px-3 py-2 text-sm" />
+        <input name="email" type="email" placeholder="Any email, e.g. name@sophiaway.org or you@gmail.com" required className="border border-black/10 rounded-lg px-3 py-2 text-sm" />
         <select name="role" className="border border-black/10 rounded-lg px-3 py-2 text-sm">
           {ROLES.map(r => <option key={r} value={r}>{r}</option>)}
         </select>
