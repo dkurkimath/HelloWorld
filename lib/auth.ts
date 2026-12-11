@@ -16,7 +16,7 @@ export const authOptions: NextAuthOptions = {
       if (!user.email) return false;
       const member = await getMemberByEmail(user.email);
       // Only people already seeded as members (by an admin) can sign in —
-      // being on the sophiaway.org domain alone isn't enough.
+      // Any email domain is allowed (sophiaway.org, Gmail, etc.); matching is case-insensitive.
       return !!member;
     },
     async jwt({ token, user }) {

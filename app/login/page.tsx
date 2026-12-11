@@ -12,7 +12,7 @@ export default async function LoginPage() {
         <h1 className="font-display text-2xl font-bold text-navy mb-1">The Sophia Way</h1>
         <p className="text-sm text-black/50 mb-8">Shelter. Safety. Stability.<br/>Board &amp; staff member portal</p>
         <SignInButton />
-        <p className="text-xs text-black/40 mt-6">Sign in with your sophiaway.org Google account.</p>
+        <p className="text-xs text-black/40 mt-6">Sign in with the Google account for the email an admin added for you — a sophiaway.org address or any other (e.g. Gmail).</p>
       </div>
     </div>
   );

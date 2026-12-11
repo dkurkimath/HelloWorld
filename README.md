@@ -1,8 +1,8 @@
 # The Sophia Way — Member Portal
 
 A real, deployable version of the board/staff document portal: Next.js app,
-Postgres database (shared — not browser storage), Google sign-in restricted
-to `@sophiaway.org`, and real email alerts for announcements.
+Postgres database (shared — not browser storage), Google sign-in for any email
+an admin has added (sophiaway.org or any other, e.g. Gmail), and real email alerts for announcements.
 
 This replaces the earlier single-file prototype (`portal-v1-mirror.html`).
 Same data (the 13-person roster, 16 documents, 8 categories) is pre-loaded
@@ -15,7 +15,7 @@ via `db/seed.sql`.
 - **Member directory** — real board/staff roster: role, employer, city, phone, LinkedIn, committee seats; commitment-form status is admin-only.
 - **Admin members** — add/remove members, change role, grant/revoke admin.
 - **Activity log** — uploads, access changes, role changes, announcements.
-- **Login** — "Sign in with Google," restricted to people already in the `members` table (being on the sophiaway.org domain alone isn't enough — an admin has to have added you first).
+- **Login** — "Sign in with Google," restricted to people already in the `members` table (any email domain works — sophiaway.org, Gmail, etc. — but an admin has to have added you first). Note: the Google OAuth consent screen must be set to **External** for non-sophiaway.org Google accounts to sign in.
 
 ## What's intentionally not built yet
 
@@ -99,7 +99,7 @@ app/                    Next.js pages (one per route)
 lib/
   db.ts                  Postgres connection pool
   data.ts                all database queries
-  auth.ts                NextAuth config (Google, sophiaway.org-only)
+  auth.ts                NextAuth config (Google, any email on the members list)
   mail.ts                Resend email sending
 db/
   schema.sql             table definitions

@@ -15,7 +15,7 @@ export type DocRow = {
 };
 
 export async function getMemberByEmail(email: string): Promise<Member | null> {
-  return queryOne<Member>("SELECT * FROM members WHERE email = $1", [email]);
+  return queryOne<Member>("SELECT * FROM members WHERE LOWER(email) = LOWER($1)", [email.trim()]);
 }
 
 export async function getAllMembers(): Promise<Member[]> {
